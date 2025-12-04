@@ -1,0 +1,193 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: #eef1f5; color: #111; }
+
+:root {
+    --primary: #2457f5;
+    --primary-dark: #1c3fcc;
+    --text-light: #666;
+    --card-bg: #ffffff;
+}
+
+.header {
+    width: 100%;
+    padding: 18px 45px;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(16px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 22px rgba(0,0,0,0.08);
+}
+.brand {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(45deg, #2457f5, #19c3fb);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.search-area {
+    width: 45%;
+    position: relative;
+}
+.search-area input {
+    width: 100%; padding: 14px 18px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+.search-area span {
+    position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.nav-controls { display: flex; gap: 28px; font-size: 16px; }
+.nav-controls span { cursor: pointer; font-weight: 500; }
+
+.category-strip {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 18px 0;
+}
+.category-pill {
+    background: #fff;
+    padding: 10px 24px;
+    border-radius: 40px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    cursor: pointer;
+    font-size: 15px;
+    transition: .3s;
+}
+.category-pill:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateY(-4px);
+}
+
+
+.hero {
+    width: 92%; margin: 25px auto;
+    height: 420px;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+}
+.hero img {
+    width: 100%; height: 100%; object-fit: cover;
+    position: absolute;
+    transition: opacity 1.1s;
+}
+.hero-content {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    color: #fff;
+    max-width: 45%;
+}
+.hero-content h1 {
+    font-size: 48px;
+    font-weight: 800;
+    animation: fadeUp 1.2s ease;
+}
+.hero-content p {
+    margin: 10px 0 20px;
+    font-size: 18px;
+    animation: fadeUp 1.4s ease;
+}
+.hero-content button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    animation: fadeUp 1.6s ease;
+}
+@keyframes fadeUp {
+    from { opacity:0; transform: translateY(20px); }
+    to { opacity:1; transform: translateY(0); }
+}
+
+.grid-section {
+    width: 92%; margin: 50px auto;
+}
+.section-title { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+.category-card {
+    background: var(--card-bg);
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: 0.35s;
+    position: relative;
+}
+.category-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+.category-card img {
+    width: 100%; height: 160px; object-fit: contain; margin-bottom: 15px;
+}
+.category-card h3 { font-size: 20px; }
+
+.contact-section {
+    width: 92%; margin: 50px auto;
+}
+.contact-box {
+    background: #fff;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    max-width: 800px;
+    margin: auto;
+}
+.contact-box h2 { margin-bottom: 20px; text-align: center; }
+.contact-box input, .contact-box textarea {
+    width: 100%; padding: 14px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+.contact-box button {
+    width: 100%; padding: 14px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+footer {
+    background: #0f172a;
+    color: #fff;
+    padding: 50px 40px;
+    margin-top: 50px;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 35px;
+}
+.footer-column h4 { margin-bottom: 15px; font-size: 18px; }
+.footer-column a {
+    display: block;
+    color: #bbb;
+    margin-bottom: 8px;
+    text-decoration: none;
+}

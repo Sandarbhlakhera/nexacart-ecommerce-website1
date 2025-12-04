@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaMart – Premium Ecommerce</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="brand">NexaMart</div>
+
+    <div class="search-area">
+        <input type="text" placeholder="Search for the best deals...">
+        <span>🔍</span>
+    </div>
+
+    <div class="nav-controls">
+        <span>❤️ Wishlist</span>
+        <span>👤 Account</span>
+        <span>🛒 Cart</span>
+    </div>
+</div>
+
+<!-- CATEGORY STRIP -->
+<div class="category-strip">
+    <div class="category-pill">Electronics</div>
+    <div class="category-pill">Fashion</div>
+    <div class="category-pill">Furniture</div>
+    <div class="category-pill">Mobiles</div>
+    <div class="category-pill">Beauty</div>
+    <div class="category-pill">Sports</div>
+</div>
+
+<!-- HERO SECTION -->
+<div class="hero" id="heroSlider">
+    <img src="https://images.pexels.com/photos/4464482/pexels-photo-4464482.jpeg" style="opacity:1;">
+    <img src="https://images.pexels.com/photos/4968586/pexels-photo-4968586.jpeg" style="opacity:0;">
+    <img src="https://images.pexels.com/photos/4464822/pexels-photo-4464822.jpeg" style="opacity:0;">
+
+    <div class="hero-content">
+        <h1>Discover. Shop. Enjoy.</h1>
+        <p>Your ultimate destination for premium lifestyle products.</p>
+        <button>Explore Now</button>
+    </div>
+</div>
+<script>
+// Lightweight, reliable hero slider using start/stop control and visibility handling
+(function(){
+function initHeroSlider(){
+const slider = document.getElementById('heroSlider');
+if(!slider) return console.warn('No #heroSlider found.');
+
+
+const slides = Array.from(slider.querySelectorAll('.slide-img'));
+if(!slides.length) return console.warn('No .slide-img elements inside #heroSlider.');
+
+
+// initial styles
+slides.forEach((s, i) => {
+s.style.position = 'absolute';
+s.style.top = '0'; s.style.left = '0';
+s.style.width = '100%'; s.style.height = '100%';
+s.style.objectFit = 'cover';
+s.style.transition = 'opacity 800ms ease-in-out';
+s.style.opacity = (i === 0) ? '1' : '0';
+s.style.willChange = 'opacity';
+s.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
+});
+
+
+let current = 0;
+const delay = 4000; // ms
+let intervalId = null;
+
+
+function goTo(index){
+if(index === current) return;
+slides[current].style.opacity = '0';
+slides[current].setAttribute('aria-hidden', 'true');
+slides[index].style.opacity = '1';
+slides[index].setAttribute('aria-hidden', 'false');
+current = index;
+}
+
+
+function next(){
+goTo((current + 1) % slides.length);
+}
+
+
+function start(){
+stop();
+intervalId = setInterval(next, delay);
+}
+
+
+function stop(){
+if(intervalId !== null){
+clearInterval(intervalId);
+intervalId = null;
+}
+}
+
+
+// Pause when page is hidden to save CPU and prevent skipped transitions
+document.addEventListener('visibilitychange', () => {
+if(document.hidden) stop(); else start();
+});
+
+
+// Pause on hover, resume on leave
+slider.addEventListener('mouseenter', stop);
+slider.addEventListener('mouseleave', start);
+
+
+// start autoplay
+start();
+
+
+// expose for debugging
+slider._slider = { slidesCount: slides.length, start, stop, goTo };
+console.log('Hero slider initialized — slides:', slides.length);
+}
+
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHeroSlider);
+else initHeroSlider();
+})();
+</script>
+
+<!-- CATEGORY GRID -->
+<div class="grid-section">
+    <h2 class="section-title">Top Categories</h2>
+
+    <div class="category-grid">
+        <div class="category-card"><img src="https://images.pexels.com/photos/2643698/pexels-photo-2643698.jpeg"><h3>Smartphones</h3></div>
+        <div class="category-card"><img src="https://images.pexels.com/photos/5424918/pexels-photo-5424918.jpeg"><h3>Clothing</h3></div>
+        <div class="category-card"><img src="https://images.pexels.com/photos/17976595/pexels-photo-17976595.jpeg"><h3>Home Decor</h3></div>
+        <div class="category-card"><img src="https://images.pexels.com/photos/6690884/pexels-photo-6690884.jpeg"><h3>Beauty Products</h3></div>
+        <div class="category-card"><img src="https://images.pexels.com/photos/34987120/pexels-photo-34987120.jpeg"><h3>Gaming</h3></div>
+        <div class="category-card"><img src="https://images.pexels.com/photos/2394051/pexels-photo-2394051.jpeg"><h3>Fitness Gear</h3></div>
+    </div>
+</div>
+
+<!-- CONTACT FORM -->
+<div class="contact-section">
+    <div class="contact-box">
+        <h2>Get in Touch</h2>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email Address">
+        <input type="tel" placeholder="Phone Number">
+        <textarea rows="4" placeholder="Message"></textarea>
+        <button>Submit</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-column">
+            <h4>NexaMart</h4>
+            <a>About Us</a>
+            <a>Careers</a>
+            <a>Blogs</a>
+        </div>
+        <div class="footer-column">
+            <h4>Support</h4>
+            <a>Customer Help</a>
+            <a>Track Order</a>
+            <a>Shipping Info</a>
+        </div>
+        <div class="footer-column">
+            <h4>Policy</h4>
+            <a>Privacy Policy</a>
+            <a>Refund Policy</a>
+            <
